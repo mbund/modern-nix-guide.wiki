@@ -4,11 +4,11 @@
   - [ ] On another linux distro
   - [ ] On macOS
 - [ ] Nix intro
-  - [ ] Flake registry & nixpkgs
   - [ ] Flakes
+  - [ ] Flake registry & nixpkgs
   - [ ] Nix syntax
   - [ ] Must-have extra nix options
-- [ ] Idiomatic flakes
+- [ ] Opinionated flakes
 - [ ] Garbage collection
 - [ ] Project development
 - [ ] NixOS system configuration
