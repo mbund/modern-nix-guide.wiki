@@ -33,8 +33,7 @@ So with that, boot into the installer media and open up a terminal (Konsole).
 > 🛈 INFO - Multiple drives\
 > As we will learn, NixOS stores every program in `/nix/store` which can only be split on the filesystem level with some kind of RAID. You cannot tier some programs on one disk vs some programs on another disk if it is installed through nix, so make sure that you have enough storage properly mounted on `/nix/store`.
 
-<details>
-<summary>Formatting</summary>
+### Formatting
 We will be reformatting our drive and adding our required boot partitions. If you are dual booting, skip this section because we will be erasing the entire drive.
 
 > ⚠ WARNING\
@@ -48,8 +47,7 @@ To continue, you must know whether you device supports UEFI or only BIOS. *In ge
 > 🛈 INFO\
 > Most (all) of these commands will have to be run as root, i.e. with `sudo`.
 
-<details>
-<summary>UEFI/GPT</summary>
+#### UEFI/GPT
 These commands will do the following:
 
 - Erase current drive partition table and ensure it's using [GPT](https://en.wikipedia.org/wiki/GUID_Partition_Table)
@@ -82,10 +80,7 @@ mkfs.vfat -F 32 -n UEFI-ESP /dev/nvme0n1p2
 
 [^efisize]: see [this linux question](https://askubuntu.com/questions/1313154/how-to-know-the-proper-amount-of-needed-disk-space-for-efi-partition)
 
-</details>
-
-<details>
-<summary>BIOS/GPT</summary>
+#### BIOS/GPT
 If your computer is so old that it does not have a UEFI, then this is where you want to be.
 These commands will do the following:
 
@@ -112,11 +107,20 @@ mkfs.ext4 -L BOOT /dev/nvme0n1p1
 # BIOS boot
 sgdisk -n 0:0:+512MiB -t 0:ef02 /dev/nvme0n1
 ```
-</details>
 
-</details>
+### Root partition
+Now you need to decide what you want your root partition to be. If you want to use opt-in state erasure (as described above) you need to use a filesystem that supports rollbacks. [My erasure module](https://github.com/mbund/nix-erasure) currently only supports `btrfs` for easy rollback support, and installing/using `btrfs` is the only guide available on this page right now.
+> TODO: `zfs` install guide
 
-## Root partition
+We are going to select which partition we want to format. If you were following along with installing it by erasing the drive completely, we can allocate the rest of the root drive by doing this:
+```sh
+# allocate rest of drive to `/` (root)
+sgdisk -n 0:0:0 /dev/nvme0n1
+```
+## Encryption
+Now we can encrypt the partition if we want to (recommended, but you can skip this step).
+
+## `btrfs`
 
 ## Single Boot
 The following will be how to partition your boot drive from scratch.
